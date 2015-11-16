@@ -1,5 +1,5 @@
 Wir verwenden als Repository-Struktur GitFlow. Das bedeutet, es gibt einen Master-Branch, einen Development-Branch und für jedes Feature einen Feature-Branch. Diese haben die folgenden Bedeutungen:
-* Master: Enthält immer eine lauffähige Version der Software, also praktisch den aktuellen Stand, den man an den Kunden verkaufen würde
+* Master: Enthält immer eine lauffähige Version der Software, also praktisch den aktuellen Stand, den man an den Kunden verkaufen würde.
 * Dev: Der aktuelle Development-Status. Von diesem Branch gehen die Feature-Branches ab. Dieser Branch wird von den SM in den Master gemergt.
 * Features: Jedes Feature bekommt einen eigenen Feature-Branch. In diesem wird das Feature entwickelt. Die Name der Feature-Branches lauten: `<issue_nummer>_<kurzbeschreibung>`. Dieser Branch wird in den Dev-Branch gemergt. Dafür gibt es die folgenden Bedingungen:
  1. Die Akzeptanzkriterien des Issues sind erfüllt.
