@@ -11,8 +11,8 @@ Damit die Beiträge zu diesem Projekt dieser Anforderung entsprechen, wird in de
 * Lazy Lookup 
 * Fehlerbehandlung
 * Lokalisation von HTML-Text
-* Lokalisation von Buttons
 * Lokalisation im Kontext eines Models und seiner Attribute
+* Lokalisation von Buttons
 
 ## Organisation der Lokalisationsdateien
 Dieser Abschnitt deckt die ORganisation der Dateien, sowie ihre interne Struktur ab.
@@ -87,64 +87,6 @@ Wie bereits im Abschnitt zum Lazy Lookup angegeben, soll ein Statement zur Lokal
 **```<%= t('.welcome') %>```**  
 und der passende Eintrag in den YAML-Dateien existieren.
 
-
-
-
-
-
-
-
-
-
-
-
-## Lokalisation von Buttons
-
-
-
-```<%= f.submit nil, class: 'btn btn-primary' %> ```
-
-```
-de:
-  home:
-    index:
-      welcome: "wilkommen"
-  helpers:
-    application_tabs:
-      home: "Startseite"
-      profile: "Profil"
-      sign_in: "Anmelden"
-      login: "Anmelden"
-      logout: "Abmelden"
-    actions: "Aktionen"
-    links:
-      back: "Zurück"
-      cancel: "Abbrechen"
-      confirm: "Sicher?"
-      destroy: "Löschen"
-      new: "Neu"
-      edit: "Bearbeiten"
-      edit_leave: "Resturlaub bearbeiten"
-    titles:
-      edit: "%{model} bearbeiten"
-      save: "%{model} speichern"
-      new: "%{model} erstellen"
-      delete: "%{model} löschen"
-    language:
-      lang: "Sprache"
-      english: "Englisch"
-      german: "Deutsch"
-    submit:
-      create: "Erstelle %{model}"
-      update: "Aktualisiere %{model}"
-```
-
-
-
-
-
-```<%= link_to t('.cancel', :default => t("helpers.links.cancel")), current_user, class: "btn btn-default" %>```
-
 ## Lokalisation im Kontext eines Models und seiner Attribute
 
 Nehmen wir z.B. die Index-View der Projekte. Dort findet sich in der aller ersten Zeile folgender Eintrag:
@@ -152,7 +94,7 @@ Nehmen wir z.B. die Index-View der Projekte. Dort findet sich in der aller erste
 Ähnliches findet sich in den **_*._form.html.erb_** wieder:  
 **```<%= form_for @project, :html => { :class => "form-horizontal project" } do |f| %>```**
 
-Über diese Einträge ist es nun möglich direkt auf Attributsname der entsprechenden Modellklasse zuzugreifen und übersetzen zu lassen:  
+Über diese Einträge ist es nun möglich direkt auf Attributsname der entsprechenden Modellklasse zuzugreifen und übersetzen zu lassen. So z.B. das Attribut _Title_:  
 **```<%= f.label :title, :class => 'control-label' %>```**
 
 Der zugehörige Eintrag in der **_de.yml_**:
@@ -167,10 +109,10 @@ de:
         users: "Benutzer"
 ```
 
-Manchmal ist es jedoch notwendig den vollen Pfad anzugeben, so z.B: bei der Lokalisation der Navigationsleiste:
+Manchmal ist es jedoch notwendig den vollen Pfad anzugeben, so z.B: bei der Lokalisation der Elemente in derNavigationsleiste:  
 **```<%= menu_item t("activerecord.models.project.other"), projects_path %>```**
 
-In diesem Fall wird sich auf den Namen eines Modells bezogen. In diesem Beispiel wird dabei sogar auf die Mehrzahl verwiesen. **_I18n_** bietet auch diese Möglichkeit.
+In diesem Fall wird sich auf den Namen eines Modells bezogen. In diesem Beispiel wird dabei sogar auf die Mehrzahl verwiesen. **_I18n_** bietet auch diese Möglichkeit.  
 
 ```de:
   activerecord:
@@ -179,18 +121,7 @@ In diesem Fall wird sich auf den Namen eines Modells bezogen. In diesem Beispiel
         one: "Projekt"
         other: "Projekte"
 ```
-
-
-
-
-
-
-
-
-
-
-
-
+Eine andere Variante die Mehrzahl anzeigen zu lassen ist die folgende:  
 
 ```
      <%- model_class = Project -%>
@@ -198,15 +129,39 @@ In diesem Fall wird sich auf den Namen eines Modells bezogen. In diesem Beispiel
        <h1><%=t '.title', :default => model_class.model_name.human(:count => 2).titleize %></h1>
      </div>
 ```
+Auch diese Zeile befindet sich in der Index-View des Modells _Project_.  
+Zu beachten ist hierbei, dass es sich in diesem Fall **nicht** um den Titel eines Projektes handelt, sondern um den Titel dieser View. Und das ist **_Projekte_**. Das lässt sich daran erkennen, dass auf den Namen der Modelklasse in lesbarerer Form verwiesen wird. Und dann in Pluralform.
 
+## Lokalisation von Buttons
 
-
-
-
+Buttons werden genau so behandelt wie andere HTML-Elemente oder Reintext, die übnersetzt werden sollen.  
+**```<%= link_to t('.cancel', :default => t("helpers.links.cancel")), current_user, class: "btn btn-default" %>```**  
+An diesem Beispiel ist der besondere Punkt, dass ein Default mit komplettem Pfad angegeben ist. Sollte also eine Übersetzung fehlen, greift Rails auf den Default zurück (sofern vorhanden, ansonsten Exception).
+So ein Default kann auch bei allen anderen Übersetzungen verwendet werden.  
+So sieht der zugehörige Teil in der YAML-Datei aus:  
 ```
-      <div class="form-group">  
-        <%= f.label :last_name, class: 'control-label' %>  
-        <%= f.text_field :last_name, value: @user.last_name, class: 'form-control' %>  
-        <%= error_span(@user[:last_name]) %>  
-      </div>  
+de:
+  helpers:
+    actions: "Aktionen"
+    links:
+      back: "Zurück"
+      cancel: "Abbrechen"
+      confirm: "Sicher?"
+      destroy: "Löschen"
+      new: "Neu"
+      edit: "Bearbeiten"
 ```
+
+Eine Besonderheit bei Buttons findet sich bei Submit-Buttons. In den Formular Dateien befindet sich die bekannte erste Zeile:  
+**```<%= form_for @project, :html => { :class => "form-horizontal project" } do |f| %>```**  
+Mit dieser weiß Rails in welchem Kontext es sich befindet. darüber hinaus kann Rails feststellen, um welche CRUD-Operation es sich handelt. Dementsprechend sieht der Button wie folgt aus:  
+**```<%= f.submit nil, class: 'btn btn-primary' %> ```**  
+Das **_nil_** kann man wie bei jeder anderen Übersetzung ersetzen, muss es jedoch nicht. Man kann es trotzdem mit entsprechenden Einträgen in die YAML-Datei anpassen:  
+```
+de:
+  helpers:
+    submit:
+      create: "Erstelle %{model}"
+      update: "Aktualisiere %{model}"
+```
+Da Rails weiß, in welchem Modell-Kontext es sich befindet, finden diese Einträge bei allen Modellen anwendung.
