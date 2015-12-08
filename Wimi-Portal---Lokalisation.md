@@ -1,4 +1,4 @@
-# (under construction) Anleitung zur Lokalisation
+# (under construction/review) Anleitung zur Lokalisation
 
 Zur Realisierung der Lokalisation wird das [I18n](http://guides.rubyonrails.org/i18n.html) gem verwendet.
 
