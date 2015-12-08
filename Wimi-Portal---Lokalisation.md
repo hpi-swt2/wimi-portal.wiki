@@ -62,8 +62,8 @@ Der folgende Abschnitt zeigt, mit welcher Funktionalität der unter Umständen l
 ## Lazy Lookup
 
 Eine Funktion mit der in Rails die Lokalisation erleichtert wird, ist der so genannte Lazy Lookup. Durch diese Funktion des Gems ist Rails in der Lage, die passende Übersetzungin den Lokalisationsdateien selbstständig zu finden.
-So kann man z.B. schreiben:
-**```<%= t('.welcome') %>```**
+So kann man z.B. schreiben:  
+**```<%= t('.welcome') %>```**  
 Anstelle des voll ausgeschriebenen Pfades:  
 **```<%= t('home.index.welcome') %>```**
 
@@ -73,8 +73,8 @@ Die Lesbarkeite des Codes wird dadurch Unterstützt.
 
 **Was passiert wenn man einen solches Statement in die HTML Datei einträgt, es jedoch vergisst, die Übersetzung in den YAML-Dateien hinzuzufügen?**
 
-Unter _config/environments_ liegen die Dateien _development.rb_ und _test.rb_. Beide Dateien enthalten folgenden Eintrag:
- **```config.action_view.raise_on_missing_translations = true```**
+Unter _config/environments_ liegen die Dateien _development.rb_ und _test.rb_. Beide Dateien enthalten folgenden Eintrag:  
+ **```config.action_view.raise_on_missing_translations = true```**  
 Dieser Eintrag bewirkt, dass bei fehlender Übersetzung eine Exception geworfen wird. Die Exception wird anstelle der geforderten View angezeigt und enthält neben dem eindeutigen Hinweis, dass eine Übersetzung fehlt, den entsprechenden Pfad in der Lokalissationsdatei, an deren Stelle Rails den korrekten Eintrag erwartet.
 
 Eine weitere Folge dieser Zeile ist, dass Test fehlschlagen. Jedoch ebenfalls mit eindeutigen Hinweisen darauf, dass eine Übersetzung fehlgeschlagen ist und welche Stelle davon betroffen ist.
@@ -83,7 +83,9 @@ Somit soll sichergestellt werden, dass die in den Views angegebenen Übersetzung
 
 ## Lokalisation von HTML-Text
 
-Wie bereits im Abschnitt zum Lazy Lookup angegeben, soll ein Statement zur Lokalisation in einer View wie folgt aussehen **```<%= t('.welcome') %>```** und der passende Eintrag in den YAML-Dateien existieren (sonst gibt es eine Exception).
+Wie bereits im Abschnitt zum Lazy Lookup angegeben, soll ein Statement zur Lokalisation in einer View wie folgt aussehen  
+**```<%= t('.welcome') %>```**  
+und der passende Eintrag in den YAML-Dateien existieren.
 
 
 
@@ -150,40 +152,33 @@ Nehmen wir z.B. die Index-View der Projekte. Dort findet sich in der aller erste
 Ähnliches findet sich in den **_*._form.html.erb_** wieder:  
 **```<%= form_for @project, :html => { :class => "form-horizontal project" } do |f| %>```**
 
-Über diese Einträge ist es nun möglich direkt auf Attributsname der entsprechenden Modellklasse zuzugreifen und übersetzen zu lassen:
-**```
-<div class="control-group">
-    <%= f.label :title, :class => 'control-label' %>
-    <div class="controls">
-      <%= f.text_field :title, :class => 'form-control' %>
-    </div>
-    <%= error_span(@project[:title]) %>
-  </div>
-```**
+Über diese Einträge ist es nun möglich direkt auf Attributsname der entsprechenden Modellklasse zuzugreifen und übersetzen zu lassen:  
+**```<%= f.label :title, :class => 'control-label' %>```**
 
-
-
-
-
-
-
+Der zugehörige Eintrag in der **_de.yml_**:
+```
+de:
+  activerecord:
+    attributes:
+      project:
+        id: "Id"
+        title: "Titel"
+        created_at: "Erstellungsdatum"
+        users: "Benutzer"
+```
 
 Manchmal ist es jedoch notwendig den vollen Pfad anzugeben, so z.B: bei der Lokalisation der Navigationsleiste:
 **```<%= menu_item t("activerecord.models.project.other"), projects_path %>```**
 
-In diesem Fall wird sich auf den Namen eines Modells bezogen
+In diesem Fall wird sich auf den Namen eines Modells bezogen. In diesem Beispiel wird dabei sogar auf die Mehrzahl verwiesen. **_I18n_** bietet auch diese Möglichkeit.
+
 ```de:
   activerecord:
     models:
-      expense:
-        one: "Kostenabrechnung"
-        other: "Kostenabrechnungen"
-      holiday:
-        one: "Urlaubsantrag"
-        other: "Urlaubsanträge"
       project:
         one: "Projekt"
-        other: "Projekte"```
+        other: "Projekte"
+```
 
 
 
