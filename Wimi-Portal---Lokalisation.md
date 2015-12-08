@@ -7,7 +7,7 @@ Daher müssen alle textuellen Inhalte in beiden Sprachen vorhanden sein.
 Die verwendete Sprache wird vom Nutzer über sein Profil eingestellt, wobei Englisch der Default ist.
 
 Damit die Beiträge zu diesem Projekt dieser Anforderung entsprechen, wird in den folgenden Abschnitten eine Übersicht über folgende Aspekte gegeben:
-* Organisation der Localisationsdateien
+* Organisation der Lokalisationsdateien
 * Lazy Lookup 
 * Fehlerbehandlung
 * Lokalisation von HTML-Text
@@ -61,13 +61,13 @@ Der folgende Abschnitt zeigt, mit welcher Funktionalität der unter Umständen l
 
 ## Lazy Lookup
 
-Eine Funktion mit der in Rails die Lokalisation erleichtert wird, ist der so genannte Lazy Lookup. Durch diese Funktion des Gems ist Rails in der Lage, die passende Übersetzungin den Lokalisationsdateien selbstständig zu finden.
+Eine Funktion mit der in Rails die Lokalisation erleichtert wird, ist der so genannte Lazy Lookup. Durch diese Funktion des Gems ist Rails in der Lage, die passende Übersetzungen den Lokalisationsdateien selbstständig zu finden.
 So kann man z.B. schreiben:  
 **```<%= t('.welcome') %>```**  
 Anstelle des voll ausgeschriebenen Pfades:  
 **```<%= t('home.index.welcome') %>```**
 
-Die Lesbarkeite des Codes wird dadurch Unterstützt.
+Die Lesbarkeit des Codes wird dadurch Unterstützt.
 
 ## Fehlerbehandlung
 
@@ -75,11 +75,11 @@ Die Lesbarkeite des Codes wird dadurch Unterstützt.
 
 Unter _config/environments_ liegen die Dateien _development.rb_ und _test.rb_. Beide Dateien enthalten folgenden Eintrag:  
  **```config.action_view.raise_on_missing_translations = true```**  
-Dieser Eintrag bewirkt, dass bei fehlender Übersetzung eine Exception geworfen wird. Die Exception wird anstelle der geforderten View angezeigt und enthält neben dem eindeutigen Hinweis, dass eine Übersetzung fehlt, den entsprechenden Pfad in der Lokalissationsdatei, an deren Stelle Rails den korrekten Eintrag erwartet.
+Dieser Eintrag bewirkt, dass bei fehlender Übersetzung eine Exception geworfen wird. Die Exception wird anstelle der geforderten View angezeigt und enthält neben dem eindeutigen Hinweis, dass eine Übersetzung fehlt, den entsprechenden Pfad in der Lokalisationsdatei, an deren Stelle Rails den korrekten Eintrag erwartet. Man kann den fehlenden Eintrag als oganz einfach an der angegebenen Stelle einfügen.
 
-Eine weitere Folge dieser Zeile ist, dass Test fehlschlagen. Jedoch ebenfalls mit eindeutigen Hinweisen darauf, dass eine Übersetzung fehlgeschlagen ist und welche Stelle davon betroffen ist.
+Eine weitere Folge dieser Zeile ist, dass Test fehlschlagen werden. Jedoch ebenfalls mit eindeutigen Hinweisen darauf, dass eine Übersetzung fehlgeschlagen ist und welche Stelle davon betroffen ist.
 
-Somit soll sichergestellt werden, dass die in den Views angegebenen Übersetzungen auch nicht vergessen werden in die YAML-Dateien einzupflegen
+Somit soll sichergestellt werden, dass die in den Views angegebenen Übersetzungen auch nicht vergessen werden in die YAML-Dateien einzupflegen.
 
 ## Lokalisation von HTML-Text
 
@@ -94,7 +94,7 @@ Nehmen wir z.B. die Index-View der Projekte. Dort findet sich in der aller erste
 Ähnliches findet sich in den **_*._form.html.erb_** wieder:  
 **```<%= form_for @project, :html => { :class => "form-horizontal project" } do |f| %>```**
 
-Über diese Einträge ist es nun möglich direkt auf Attributsname der entsprechenden Modellklasse zuzugreifen und übersetzen zu lassen. So z.B. das Attribut _Title_:  
+Über diese Einträge ist es nun möglich direkt auf Attributsnamen der entsprechenden Modellklasse zuzugreifen und übersetzen zu lassen. So z.B. das Attribut _Title_:  
 **```<%= f.label :title, :class => 'control-label' %>```**
 
 Der zugehörige Eintrag in der **_de.yml_**:
@@ -134,7 +134,7 @@ Zu beachten ist hierbei, dass es sich in diesem Fall **nicht** um den Titel eine
 
 ## Lokalisation von Buttons
 
-Buttons werden genau so behandelt wie andere HTML-Elemente oder Reintext, die übnersetzt werden sollen.  
+Buttons werden genau so behandelt wie andere HTML-Elemente oder Reintext, die übersetzt werden sollen.  
 **```<%= link_to t('.cancel', :default => t("helpers.links.cancel")), current_user, class: "btn btn-default" %>```**  
 An diesem Beispiel ist der besondere Punkt, dass ein Default mit komplettem Pfad angegeben ist. Sollte also eine Übersetzung fehlen, greift Rails auf den Default zurück (sofern vorhanden, ansonsten Exception).
 So ein Default kann auch bei allen anderen Übersetzungen verwendet werden.  
