@@ -28,3 +28,4 @@ WiMi
 
 HiWi
 * kann Projekteinladung annehmen
+* kann in Projekten eigene Stundenzettel verwalten
