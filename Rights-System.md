@@ -2,7 +2,7 @@
 --------------|------|------|------|------|------|------
 All Chairs    | CRUD | R    | R    | R    | R    | R
 My Chair      | -    | RU+  | RU+  | R    | -    | -    
-~/Projects    | -    | CRUD | CRUD | CR   | -    | -    
+~/Projects    | -    | CRUD+| CRUD+| CR   | -    | -    
 ~/Timesheets  | -    | RX   | RX   |      | -    | -    
 All Projects  |      | R    | R    | R    | RA   | RA
 My Projects   | -    |      |      | RUD+ | R    | -  
