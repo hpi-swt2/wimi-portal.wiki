@@ -1,21 +1,21 @@
-              |  SA  |  CH  |  CA  |  WM  |  HW  |  NR
---------------|------|------|------|------|------|------
-All Chairs    | CRUD | R    | R    | R    | R    | R
-My Chair      | -    | RU+  | RU+  | R    | -    | -    
-~/Projects    | -    | CRUD+| CRUD+| CR   | -    | -    
-~/Timesheets  | -    | RX   | RX   |      | -    | -    
-All Projects  |      | R    | R    | R    | RA   | RA
-My Projects   | -    |      |      | RUD+ | R    | -  
-~/Timesheets  | -    |      |      | RX   | C    | -
-My Timesheets | -    | -    | -    | -    | RUD  | -    
+              |  SA  | CH/CA| WiMi | HiWi |  NR
+--------------|------|------|------|------|------
+All Chairs    | CRUD | R    | R    | R    | R
+My Chair      | -    | RU+  | R    | -    | -    
+~/Projects    | -    | CRUD+| CRA  | -    | -   
+~/Contracts   | -    | CRUD |      | -    | - 
+~/Timesheets  | -    | RX   |      | -    | -    
+All Projects  |      | R    | R    | RA   | RA
+My Projects   | -    | -    | RUD+ | R    | -  
+My Contracts  | -    | -    | R    | R    | -
+~/Timesheets  | -    | -    | RX   | CRUD | - 
 
 ### Roles
  * **SA**: Super Admin
- * **CH**: Chair Head
- * **CA**: Chair Assistent
- * **WM**: WiMi
- * **HW**: HiWi
- * **NR**: No Role (student without project)
+ * **CH/CA**: Chair Head, Chair Assistent
+ * **WiMi**: Employee at chair
+ * **HiWi**: Student with contract/project at chair
+ * **NR**: No Role (student without project or contract)
 
 ### Actions
  * **C**: Create
