@@ -5,7 +5,6 @@ My Chair      | -    | RU+  | R    | -    | -
 ~/Projects    | -    | CRUD+| CRA  | -    | -   
 ~/Contracts   | -    | CRUD |      | -    | - 
 ~/Timesheets  | -    | RX   |      | -    | -    
-All Projects  |      | R    | R    | RA   | RA
 My Projects   | -    | -    | RUD+ | R    | -  
 My Contracts  | -    | -    | R    | R    | -
 ~/Timesheets  | -    | -    | RX   | CRUD | - 
@@ -22,7 +21,6 @@ My Contracts  | -    | -    | R    | R    | -
  * **R**: Read
  * **U**: Update
  * **D**: Delete
- * **X**: Accept/Decline
  * **A**: Apply
- * **I**: Invite
+ * **X**: Accept/Decline
  * **+**: Add member
